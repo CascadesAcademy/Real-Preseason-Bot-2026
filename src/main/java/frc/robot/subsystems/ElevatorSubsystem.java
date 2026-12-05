@@ -29,7 +29,7 @@ public class ElevatorSubsystem extends SubsystemBase{
     //private boolean m_elevatorFullRequested = false;
     //private boolean m_elevatorAutoRequested = false;
 
-    public ElevatorSubsystem() {
+    public ElevatorSubsystem(){
 
         m_elevatorMotorOne = new SparkMax(Constants.DriveConstants.kElevatorMotorOneCanId, MotorType.kBrushless); 
 

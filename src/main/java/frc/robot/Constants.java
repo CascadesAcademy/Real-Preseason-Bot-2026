@@ -60,15 +60,12 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 6;
     public static final int kRearRightTurningCanId = 8;
     
-    public static final int kIntakeExtenderOneCanId = 9;
-    public static final int kIntakeExtenderTwoCanId = 10;
-    public static final int kIntakeHoodCanId = 11;
-    public static final int kIntakeMechanismCanId = 12;
-    public static final int kShooterIndexerCanId = 13;
-    public static final int kShooterCanId = 14;
-    public static final int kClimberCanId = 15;
-    public static final int kSliderCanId = 16;
+  
+    public static final int kElevatorMotorOneCanId = 13;
+    public static final int kIntakeArmCanId = 14;
+    public static final int kIntakeRollerCanId = 15;
 
+<<<<<<< Updated upstream
       public static final int kElevatorMotorOneCanId = 1;
 
     public static final int kGyroID = 0;
@@ -81,6 +78,19 @@ public final class Constants {
     public static final int dBackElevatorSliderLimitSwitchPort = 21;
 
 
+=======
+    public static final int dElevatorTopLimitSwitchPort = 1;
+    public static final int dElevatorBottomLimitSwitchPort = 2;
+    public static final int dElevatorLevelOneLimitSwitchPort = 3;
+    public static final int dElevatorLevelTwoLimitSwitchPort = 4;
+
+
+  
+    
+
+    public static final int kGyroID = 0;
+
+>>>>>>> Stashed changes
     public static final boolean kGyroReversed = false;
 
     public static final RobotConfig config;

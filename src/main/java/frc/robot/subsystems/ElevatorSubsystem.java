@@ -17,15 +17,14 @@ import edu.wpi.first.wpilibj.Servo;
 public class ElevatorSubsystem extends SubsystemBase{
 
     private final SparkMax m_elevatorMotorOne;
-    private final SparkMax m_elevatorMotorTwo;
 
     private final DigitalInput m_elevatorTopLimit;
     private final DigitalInput m_elevatorBottomLimit;
     private final DigitalInput m_elevatorLevelOneLimit;
     private final DigitalInput m_elevatorLevelTwoLimit;
 
-    private boolean m_climbLevelOneRequested;
-    private boolean m_climbLevelTwoRequested;
+    private boolean climbLevelOneRequested;
+    private boolean climbLevelTwoRequested;
 
     //private boolean m_elevatorFullRequested = false;
     //private boolean m_elevatorAutoRequested = false;
@@ -35,9 +34,9 @@ public class ElevatorSubsystem extends SubsystemBase{
         m_elevatorMotorOne = new SparkMax(Constants.DriveConstants.kElevatorMotorOneCanId, MotorType.kBrushless); 
 
         m_elevatorTopLimit = new DigitalInput(Constants.DriveConstants.dElevatorTopLimitSwitchPort);
-        m_elevatorBottomLimit = new DigitalInput(Constants.DriveConstants.kElevatorBottomLimitSwitchPort);
-        m_elevatorLevelOneLimit = new DigitalInput(Constants.DriveConstants.kElevatorLevelOneLimitSwitchPort);
-        m_elevatorLevelTwoLimit = new DigitalInput(Constants.DriveConstants.kElevatorLevelTwoLimitSwitchPort);
+        m_elevatorBottomLimit = new DigitalInput(Constants.DriveConstants.dElevatorBottomLimitSwitchPort);
+        m_elevatorLevelOneLimit = new DigitalInput(Constants.DriveConstants.dElevatorLevelOneLimitSwitchPort);
+        m_elevatorLevelTwoLimit = new DigitalInput(Constants.DriveConstants.dElevatorLevelTwoLimitSwitchPort);
 
         boolean climbLevelOneRequested = false;
         boolean climbLevelTwoRequested = false;
@@ -148,7 +147,7 @@ public class ElevatorSubsystem extends SubsystemBase{
     }
 
     public void updateWithControls(boolean climbLevelOneRequested, boolean climbLevelTwoRquested) {
-        m_climbLevelOneRequested = climbLevelOneRequested;
-        m_climbLevelTwoRequested = climbLevelTwoRquested;
+        climbLevelOneRequested = climbLevelOneRequested;
+        climbLevelTwoRequested = climbLevelTwoRquested;
     }
 }

@@ -10,7 +10,7 @@ import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
 
 import com.pathplanner.lib.config.RobotConfig;
-import edu.wpi.first.wpilibj.DataLogManager;
+//import edu.wpi.first.wpilibj.DataLogManager;
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide
@@ -69,15 +69,16 @@ public final class Constants {
     public static final int kClimberCanId = 15;
     public static final int kSliderCanId = 16;
 
+      public static final int kElevatorMotorOneCanId = 1;
 
     public static final int kGyroID = 0;
 
-    public static final int dLowerLimitSwitchPort = 0;
-    public static final int dUpperLimitSwitchPort = 1;
-    public static final int dTopElevatorLimitSwitchPort = 2;
-    public static final int dBottomElevatorLimitSwitchPort = 3;
-    public static final int dFrontElevatorSliderLimitSwitchPort = 4;
-    public static final int dBackElevatorSliderLimitSwitchPort = 5;
+    public static final int dElevatorTopLimitSwitchPort = 0;
+    public static final int dElevatorBottomLimitSwitchPort = 17;
+    public static final int dElevatorLevelOneLimitSwitchPort = 18;
+    public static final int dElevatorLevelTwoLimitSwitchPort = 19;
+    public static final int dFrontElevatorSliderLimitSwitchPort = 20;
+    public static final int dBackElevatorSliderLimitSwitchPort = 21;
 
 
     public static final boolean kGyroReversed = false;

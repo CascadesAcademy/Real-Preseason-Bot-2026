@@ -129,9 +129,9 @@ public class RobotContainer {
     return m_intake;
 }
 
-private Command generateTrajectoryCommand(Pose2d start, Pose2d end, List<Translation2d> waypoints, TrajectoryConfig config) {
+/*private Command generateTrajectoryCommand(Pose2d end, List<Translation2d> waypoints, TrajectoryConfig config) {
     currentTrajectory = TrajectoryGenerator.generateTrajectory(
-        start,
+        m_robotDrive.getPose(),
         waypoints,
         end,
         config
@@ -163,12 +163,12 @@ private Command generateTrajectoryCommand(Pose2d start, Pose2d end, List<Transla
         () -> m_robotDrive.drive(0, 0, 0, false)
       )
     );
-  }
+  }*/
 
-private Command generateTrajectoryCommand(TrajectoryConfig config, double xEnd, double yEnd, double rotEnd) {
+ private Command generateTrajectoryCommand(TrajectoryConfig config, double xEnd, double yEnd, double rotEnd) {
     Trajectory exampleTrajectory = TrajectoryGenerator.generateTrajectory(
         // Start at the origin facing the +X direction
-        new Pose2d(0, 0, new Rotation2d(0)),
+        m_robotDrive.getPose(),
         // Pass through these two interior waypoints, making an 's' curve path
         List.of(),
         

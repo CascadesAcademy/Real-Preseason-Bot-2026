@@ -10,7 +10,7 @@ import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
 
 import com.pathplanner.lib.config.RobotConfig;
-import edu.wpi.first.wpilibj.DataLogManager;
+//import edu.wpi.first.wpilibj.DataLogManager;
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide
@@ -60,24 +60,19 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 6;
     public static final int kRearRightTurningCanId = 8;
     
-    public static final int kIntakeExtenderOneCanId = 9;
-    public static final int kIntakeExtenderTwoCanId = 10;
-    public static final int kIntakeHoodCanId = 11;
-    public static final int kIntakeMechanismCanId = 12;
-    public static final int kShooterIndexerCanId = 13;
-    public static final int kShooterCanId = 14;
-    public static final int kClimberCanId = 15;
-    public static final int kSliderCanId = 16;
-
+  
+    public static final int kElevatorMotorOneCanId = 13;
+    public static final int kIntakeArmCanId = 14;
+    public static final int kIntakeRollerCanId = 15;
 
     public static final int kGyroID = 0;
 
-    public static final int dLowerLimitSwitchPort = 0;
-    public static final int dUpperLimitSwitchPort = 1;
-    public static final int dTopElevatorLimitSwitchPort = 2;
-    public static final int dBottomElevatorLimitSwitchPort = 3;
-    public static final int dFrontElevatorSliderLimitSwitchPort = 4;
-    public static final int dBackElevatorSliderLimitSwitchPort = 5;
+    public static final int dElevatorTopLimitSwitchPort = 1;
+    public static final int dElevatorBottomLimitSwitchPort = 2;
+    public static final int dElevatorLevelOneLimitSwitchPort = 3;
+    public static final int dElevatorLevelTwoLimitSwitchPort = 4;
+    public static final int dFrontElevatorSliderLimitSwitchPort = 5;
+    public static final int dBackElevatorSliderLimitSwitchPort = 6;
 
 
     public static final boolean kGyroReversed = false;

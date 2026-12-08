@@ -20,11 +20,9 @@ import edu.wpi.first.wpilibj.Timer;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.ElevatorCommand;
 import frc.robot.commands.IntakeCommand;
 import frc.robot.subsystems.Coms;
 import frc.robot.subsystems.DriveSubsystem;
-import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.Robot;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -39,9 +37,7 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.path.PathPlannerPath;
 
 import frc.robot.commands.IntakeCommand;
-import frc.robot.commands.ElevatorCommand;
 import frc.robot.subsystems.IntakeSubsystem;
-import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.LimelightHelpers;
 
 /*
@@ -54,7 +50,6 @@ public class RobotContainer {
   // The robot's subsystems
   private final DriveSubsystem m_robotDrive = new DriveSubsystem();
   private final IntakeSubsystem m_intake = new IntakeSubsystem();
-  private final ElevatorSubsystem m_elevator = new ElevatorSubsystem();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
@@ -70,7 +65,6 @@ public class RobotContainer {
     configureButtonBindings();
 
     // Configure default commands
-    m_elevator.setDefaultCommand(new ElevatorCommand(m_elevator, m_driverController));
     m_intake.setDefaultCommand(new IntakeCommand(m_intake, m_driverController));
     m_robotDrive.setDefaultCommand(
         // The left stick controls translation of the robot.
@@ -97,118 +91,6 @@ public class RobotContainer {
     
   }
 
-private Command getMoveForward() {
-
-  try{
-        // Load the path you want to follow using its name in the GUI
-        PathPlannerPath path = PathPlannerPath.fromPathFile("Move Forward");
-
-        // Create a path following command using AutoBuilder. This will also trigger event markers.
-        return AutoBuilder.followPath(path);
-    } catch (Exception e) {
-        DriverStation.reportError("Big oops: " + e.getMessage(), e.getStackTrace());
-        return Commands.none();
-    }
-}
-
-private Command getShootPosition() {
-  if(DriverStation.getAlliance().get() == DriverStation.Alliance.Blue) {
-    LimelightHelpers.SetFiducialIDFiltersOverride("", new int[]{25});
-  } else if(DriverStation.getAlliance().get() == DriverStation.Alliance.Red) {
-    LimelightHelpers.SetFiducialIDFiltersOverride("", new int[]{9});
-  }
-
-  if (LimelightHelpers.getTV("limelight")) {
-    return new RunCommand(
-      () -> m_robotDrive.drive(
-        LimelightHelpers.getTY("limelight") * -0.1,
-        LimelightHelpers.getTX("limelight") * -0.5,
-        LimelightHelpers.getTX("limelight") * -0.5,
-        false),
-        m_robotDrive
-    )
-    .withTimeout(3)
-    .andThen(
-      Commands.runOnce(
-        () -> m_robotDrive.drive(0, 0, 0, false)
-      )
-    );
-  } else {
-    return Commands.none();
-  }
-}
-
-private Command getShoot() {
-  return new RunCommand(
-    () -> m_intake.shoot(0.8, m_intake.m_systemTimer)
-  ).withTimeout(7);
-}
-
-private Command getDriveToLadder() {
-
-  try{
-        // Load the path you want to follow using its name in the GUI
-        PathPlannerPath path = PathPlannerPath.fromPathFile("Drive to Ladder");
-
-        // Create a path following command using AutoBuilder. This will also trigger event markers.
-        return AutoBuilder.followPath(path);
-    } catch (Exception e) {
-        DriverStation.reportError("Big oops: " + e.getMessage(), e.getStackTrace());
-        return Commands.none();
-    }
-}
-
-private Command getClimb() {
-  return new RunCommand(
-    () -> m_elevator.climbPartOne()
-  );
-}
-
-private Command getMoveToFixedShootPoint() {
-  try{
-        // Load the path you want to follow using its name in the GUI
-        PathPlannerPath path = PathPlannerPath.fromPathFile("Move Back");
-
-        // Create a path following command using AutoBuilder. This will also trigger event markers.
-        return AutoBuilder.followPath(path);
-    } catch (Exception e) {
-        DriverStation.reportError("Big oops: " + e.getMessage(), e.getStackTrace());
-        return Commands.none();
-    }
-}
-
-private Command getPutArmDown() {
-  return new RunCommand(
-    () -> m_intake.intakeArmDown(0.2)
-  ).withTimeout(3);
-}
-
-private Command getMoveToNeutral() {
-  try{
-        // Load the path you want to follow using its name in the GUI
-        PathPlannerPath path = PathPlannerPath.fromPathFile("Move to Neutral");
-
-        // Create a path following command using AutoBuilder. This will also trigger event markers.
-        return AutoBuilder.followPath(path);
-    } catch (Exception e) {
-        DriverStation.reportError("Big oops: " + e.getMessage(), e.getStackTrace());
-        return Commands.none();
-    }
-}
-
-private Command getBackTrajectory() {
-  try{
-        // Load the path you want to follow using its name in the GUI
-        PathPlannerPath path = PathPlannerPath.fromPathFile("Move Back");
-
-        // Create a path following command using AutoBuilder. This will also trigger event markers.
-        return AutoBuilder.followPath(path);
-    } catch (Exception e) {
-        DriverStation.reportError("Big oops: " + e.getMessage(), e.getStackTrace());
-        return Commands.none();
-    }
-}
-
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
@@ -230,41 +112,10 @@ private Command getBackTrajectory() {
     Command autoCommand = Commands.none();
 
     if (choices[0].matches("AUTO 1") ){
-        autoCommand = getMoveForward();
-
-      } else if (choices[0].matches("AUTO 2")){
-        autoCommand = getMoveForward()
-        .andThen(getShootPosition())
-        .andThen(getShoot())
-        .andThen(getDriveToLadder())
-        .andThen(getClimb());
-
-      } else if (choices[0].matches("AUTO 3")){
-        autoCommand = getMoveToFixedShootPoint()
-        .andThen(getShoot())
-        .andThen(Commands.runOnce(
-         () -> m_intake.stopShooter(true))
-        );
-        
-      } else if (choices[0].matches("AUTO 4")) {
-        autoCommand = getPutArmDown()
-        .andThen(Commands.runOnce(
-          () -> m_intake.intakeStop(true)))
-        .andThen(getMoveToNeutral());
-      
-      } else if (choices[0].matches("AUTO 5")) {
-        autoCommand = getBackTrajectory()
-        .andThen(getPutArmDown())
-        .andThen(Commands.runOnce(
-          () -> m_intake.intakeStop(true)))
-        .andThen(getShoot())
-        .andThen(Commands.runOnce(
-          () -> m_intake.stopShooter(true)));
+        autoCommand = Commands.none();
 
       } else if (choices[0].matches("MODULAR TEST")) {
-        autoCommand = getPutArmDown()
-        .andThen(Commands.runOnce(
-          () -> m_intake.intakeStop(true)));
+        autoCommand = Commands.none();
 
       } else {
         return Commands.none();
@@ -273,17 +124,14 @@ private Command getBackTrajectory() {
         return autoCommand;
   }
 
-  public ElevatorSubsystem getElevator() {
-    return m_elevator;
-  }
 
   public IntakeSubsystem getIntake() {
     return m_intake;
 }
 
-/**private Command generateTrajectoryCommand(Pose2d start, Pose2d end, List<Translation2d> waypoints, TrajectoryConfig config) {
+/*private Command generateTrajectoryCommand(Pose2d end, List<Translation2d> waypoints, TrajectoryConfig config) {
     currentTrajectory = TrajectoryGenerator.generateTrajectory(
-        start,
+        m_robotDrive.getPose(),
         waypoints,
         end,
         config
@@ -315,15 +163,15 @@ private Command getBackTrajectory() {
         () -> m_robotDrive.drive(0, 0, 0, false)
       )
     );
-  }
+  }*/
 
-  private Command regenerateTrajectoryCommand(TrajectoryConfig config, double xEnd, double yEnd, double rotEnd) {
+ private Command generateTrajectoryCommand(TrajectoryConfig config, double xEnd, double yEnd, double rotEnd) {
     Trajectory exampleTrajectory = TrajectoryGenerator.generateTrajectory(
         // Start at the origin facing the +X direction
-        new Pose2d(0, 0, new Rotation2d(0)),
+        m_robotDrive.m_poseEstimator.getEstimatedPosition(),
         // Pass through these two interior waypoints, making an 's' curve path
         List.of(),
-        // End 3 meters straight ahead of where we started, facing forward
+        
         new Pose2d(xEnd, yEnd, new Rotation2d(rotEnd)),
         config);
 
@@ -343,10 +191,10 @@ private Command getBackTrajectory() {
         m_robotDrive::setModuleStates,
         m_robotDrive);
 
-    // Reset odometry to the starting pose of the trajectory.
+    // Reset odometry to the starting pose of the trajectory
     m_robotDrive.resetOdometry(exampleTrajectory.getInitialPose());
 
     // Run path following command, then stop at the end.
     return swerveControllerCommand.andThen(() -> m_robotDrive.drive(0, 0, 0, false));
-  }*/
+  }
 }

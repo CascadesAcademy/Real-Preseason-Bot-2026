@@ -23,8 +23,8 @@ public class ElevatorSubsystem extends SubsystemBase{
     private final DigitalInput m_elevatorLevelOneLimit;
     private final DigitalInput m_elevatorLevelTwoLimit;
 
-    private boolean climbLevelOneRequested;
-    private boolean climbLevelTwoRequested;
+    private boolean m_climbLevelOneRequested;
+    private boolean m_climbLevelTwoRequested;
 
     //private boolean m_elevatorFullRequested = false;
     //private boolean m_elevatorAutoRequested = false;
@@ -37,10 +37,17 @@ public class ElevatorSubsystem extends SubsystemBase{
         m_elevatorBottomLimit = new DigitalInput(Constants.DriveConstants.dElevatorBottomLimitSwitchPort);
         m_elevatorLevelOneLimit = new DigitalInput(Constants.DriveConstants.dElevatorLevelOneLimitSwitchPort);
         m_elevatorLevelTwoLimit = new DigitalInput(Constants.DriveConstants.dElevatorLevelTwoLimitSwitchPort);
-
-        boolean climbLevelOneRequested = false;
-        boolean climbLevelTwoRequested = false;
     }
+
+    @Override
+   public void periodic() {
+    if(!DriverStation.isAutonomous()) {
+        climbLevelOne(m_climbLevelOneRequested);
+    }
+    if(!DriverStation.isAutonomous()) {
+        climbLevelTwo(m_climbLevelTwoRequested);
+    }
+   }
 
 
     public Command climbLevelOne(boolean climbLevelOneRequested) {
@@ -63,7 +70,7 @@ public class ElevatorSubsystem extends SubsystemBase{
             @Override
             public void end(boolean interuppted)  {
                 m_elevatorMotorOne.set(0);
-                boolean climbLevelOneRequested = false;
+                boolean m_climbLevelOneRequested = false;
             }
         };
         } else {
@@ -91,7 +98,7 @@ public class ElevatorSubsystem extends SubsystemBase{
             @Override
             public void end(boolean interuppted)  {
                 m_elevatorMotorOne.set(0);
-                boolean climbLevelTwoRequested = false;
+                boolean m_climbLevelTwoRequested = false;
             }
         };
         } else {
@@ -147,7 +154,7 @@ public class ElevatorSubsystem extends SubsystemBase{
     }
 
     public void updateWithControls(boolean climbLevelOneRequested, boolean climbLevelTwoRquested) {
-        climbLevelOneRequested = climbLevelOneRequested;
-        climbLevelTwoRequested = climbLevelTwoRquested;
+        m_climbLevelOneRequested = climbLevelOneRequested;
+        m_climbLevelTwoRequested = climbLevelTwoRquested;
     }
 }

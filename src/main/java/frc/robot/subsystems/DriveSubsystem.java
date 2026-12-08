@@ -29,6 +29,10 @@ import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.math.util.Units;
+
+import static edu.wpi.first.units.Units.DegreesPerSecond;
+import static java.lang.Math.abs;
 
 public class DriveSubsystem extends SubsystemBase {
   // Create MAXSwerveModules
@@ -138,17 +142,19 @@ DriveConstants.config, // The robot configuration
         pose);
   }
 
+   private final SwerveDriveKinematics m_kinematics = DriveConstants.kDriveKinematics;
+
   /* Here we use SwerveDrivePoseEstimator so that we can fuse odometry readings. The numbers used
   below are robot specific, and should be tuned. */
-  private final SwerveDrivePoseEstimator m_poseEstimator =
+  public final SwerveDrivePoseEstimator m_poseEstimator =
       new SwerveDrivePoseEstimator(
           m_kinematics,
           m_gyro.getRotation2d(),
           new SwerveModulePosition[] {
             m_frontLeft.getPosition(),
             m_frontRight.getPosition(),
-            m_backLeft.getPosition(),
-            m_backRight.getPosition()
+            m_rearLeft.getPosition(),
+            m_rearRight.getPosition()
           },
           new Pose2d(),
           VecBuilder.fill(0.05, 0.05, Units.degreesToRadians(5)),
@@ -188,8 +194,8 @@ DriveConstants.config, // The robot configuration
         new SwerveModulePosition[] {
           m_frontLeft.getPosition(),
           m_frontRight.getPosition(),
-          m_backLeft.getPosition(),
-          m_backRight.getPosition()
+          m_rearLeft.getPosition(),
+          m_rearRight.getPosition()
         });
 
 
@@ -227,7 +233,7 @@ DriveConstants.config, // The robot configuration
     {
       LimelightHelpers.SetRobotOrientation("limelight", m_poseEstimator.getEstimatedPosition().getRotation().getDegrees(), 0, 0, 0, 0, 0);
       LimelightHelpers.PoseEstimate mt2 = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2("limelight");
-      if(Math.abs(m_gyro.getRate()) > 720) // if our angular velocity is greater than 720 degrees per second, ignore vision updates
+      if(Math.abs(m_gyro.getAngularVelocityZWorld().getValue().in(DegreesPerSecond)) > 720) // if our angular velocity is greater than 720 degrees per second, ignore vision updates
       {
         doRejectUpdate = true;
       }
@@ -244,8 +250,6 @@ DriveConstants.config, // The robot configuration
       }
     }
   }
-
- private final SwerveDriveKinematics m_kinematics = DriveConstants.kDriveKinematics;
 
   public void driveRobotRelative(ChassisSpeeds speeds) {
     // Convert robot-relative chassis speeds to individual module states using kinematics

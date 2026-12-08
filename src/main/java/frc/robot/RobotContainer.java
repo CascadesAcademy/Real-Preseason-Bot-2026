@@ -168,7 +168,7 @@ public class RobotContainer {
  private Command generateTrajectoryCommand(TrajectoryConfig config, double xEnd, double yEnd, double rotEnd) {
     Trajectory exampleTrajectory = TrajectoryGenerator.generateTrajectory(
         // Start at the origin facing the +X direction
-        m_robotDrive.getPose(),
+        m_robotDrive.m_poseEstimator.getEstimatedPosition(),
         // Pass through these two interior waypoints, making an 's' curve path
         List.of(),
         

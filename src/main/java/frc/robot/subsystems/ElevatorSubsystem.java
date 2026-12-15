@@ -84,7 +84,7 @@ public class ElevatorSubsystem extends SubsystemBase{
 
             @Override
             public boolean isFinished() {
-                return m_elevatorLevelTwoLimit.get() || m_elevatorBottomLimit.get();
+                return m_elevatorLevelTwoLimit.get() || !m_elevatorBottomLimit.get();
             }
 
             @Override
@@ -108,14 +108,18 @@ public class ElevatorSubsystem extends SubsystemBase{
 
 
     public void climbUp(boolean climbup) {
-       if(climbup && !m_elevatorTopLimit.get()) {
+       if(climbup) {
         m_elevatorMotorOne.set(0.3);
-       } 
+       } else {
+        m_elevatorMotorOne.set(0);
+       }
     }
 
     public void climbDown(boolean climbdown) {
-       if (climbdown && !m_elevatorBottomLimit.get()){
+       if (climbdown){
         m_elevatorMotorOne.set(-0.3);
+       } else {
+        m_elevatorMotorOne.set(0);
        }
     }
 

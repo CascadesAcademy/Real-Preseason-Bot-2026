@@ -107,27 +107,10 @@ public class ElevatorSubsystem extends SubsystemBase{
     }
 
 
-    public Command climbUp() {
-        return new Command() {
-
-            @Override
-            public boolean isFinished() {
-                return (m_elevatorTopLimit.get());
-            }
-
-            @Override
-            public void initialize() {}
-
-            @Override
-            public void execute() {
-                m_elevatorMotorOne.set(0.25);
-            }
-
-            @Override
-            public void end(boolean interuppted)  {
-                m_elevatorMotorOne.set(0);
-            };
-        };
+    public void climbUp(boolean climbup) {
+       if(climbup && !m_elevatorTopLimit.get()) {
+        m_elevatorMotorOne.set(0.3);
+       } 
     }
 
     public Command climbDown() {

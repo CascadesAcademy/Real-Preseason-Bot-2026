@@ -61,9 +61,9 @@ public final class Constants {
     public static final int kRearRightTurningCanId = 8;
     
   
-    public static final int kElevatorMotorOneCanId = 13;
-    public static final int kIntakeArmCanId = 14;
-    public static final int kIntakeRollerCanId = 15;
+    public static final int kElevatorMotorOneCanId = 11;
+    public static final int kIntakeArmCanId = 9;
+    public static final int kIntakeRollerCanId = 10;
 
     public static final int kGyroID = 0;
 

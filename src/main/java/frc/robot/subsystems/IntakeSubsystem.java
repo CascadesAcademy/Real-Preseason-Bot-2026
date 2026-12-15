@@ -27,7 +27,7 @@ public class IntakeSubsystem extends SubsystemBase{
         m_coneGoIn = new SparkMax(Constants.DriveConstants.kIntakeRollerCanId, MotorType.kBrushless);
         m_coneGoInGoUp = new SparkMax(Constants.DriveConstants.kIntakeArmCanId, MotorType.kBrushless);
 
-        if (m_coneGoIn.getOutputCurrent() > 0.05) {
+        if (m_coneGoIn.getOutputCurrent() > 0.4) {
             coneNoGoIn = true;
         } else {
             coneNoGoIn = false;

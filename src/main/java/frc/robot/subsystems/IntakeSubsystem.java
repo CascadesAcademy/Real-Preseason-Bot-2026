@@ -40,7 +40,7 @@ public class IntakeSubsystem extends SubsystemBase{
         } else if (regurgitateCone) {
             m_coneGoIn.set(-1);
         } else {
-            m_coneGoIn.set(0);
+            m_coneGoIn.set(0.1);
         }
     }
 

@@ -27,7 +27,7 @@ public class IntakeSubsystem extends SubsystemBase{
         m_coneGoIn = new SparkMax(Constants.DriveConstants.kIntakeRollerCanId, MotorType.kBrushless);
         m_coneGoInGoUp = new SparkMax(Constants.DriveConstants.kIntakeArmCanId, MotorType.kBrushless);
 
-        if (m_coneGoIn.getOutputCurrent() > 0.4) {
+        if (m_coneGoIn.getOutputCurrent() > .4) {
             coneNoGoIn = true;
         } else {
             coneNoGoIn = false;
@@ -36,9 +36,9 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public void runConeConsumer(boolean consumeCone, boolean regurgitateCone) {
         if(consumeCone && !coneNoGoIn) {
-            m_coneGoIn.set(0.2);
+            m_coneGoIn.set(0.4);
         } else if (regurgitateCone) {
-            m_coneGoIn.set(-0.2);
+            m_coneGoIn.set(-0.4);
         } else {
             m_coneGoIn.set(0);
         }
@@ -46,9 +46,9 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public void runConsumerArm(boolean elevateCone, boolean lowerCone) {
         if(elevateCone) {
-            m_coneGoInGoUp.set(0.2);
+            m_coneGoInGoUp.set(0.4);
         } else if (lowerCone) {
-            m_coneGoInGoUp.set(-0.2);
+            m_coneGoInGoUp.set(-0.4);
         } else {
             m_coneGoInGoUp.set(0);
         }

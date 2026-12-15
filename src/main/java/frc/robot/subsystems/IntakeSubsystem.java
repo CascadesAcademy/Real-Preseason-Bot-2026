@@ -36,9 +36,9 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public void runConeConsumer(boolean consumeCone, boolean regurgitateCone) {
         if(consumeCone) {
-            m_coneGoIn.set(0.4);
+            m_coneGoIn.set(1);
         } else if (regurgitateCone) {
-            m_coneGoIn.set(-0.4);
+            m_coneGoIn.set(-1);
         } else {
             m_coneGoIn.set(0);
         }

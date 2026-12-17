@@ -107,18 +107,12 @@ public class ElevatorSubsystem extends SubsystemBase{
     }
 
 
-    public void climbUp(boolean climbup) {
-       if(climbup) {
-        m_elevatorMotorOne.set(0.3);
-       } else {
-        m_elevatorMotorOne.set(0);
-       }
-    }
-
-    public void climbDown(boolean climbdown) {
-       if (climbdown){
+    public void manualClimb(boolean climbUp, boolean climbDown) {
+       if(climbUp) {
         m_elevatorMotorOne.set(-0.3);
-       } else {
+       } else if (climbDown) {
+        m_elevatorMotorOne.set(0.3);}
+        else {
         m_elevatorMotorOne.set(0);
        }
     }

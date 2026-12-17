@@ -46,9 +46,9 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public void runConsumerArm(boolean elevateCone, boolean lowerCone) {
         if(elevateCone) {
-            m_coneGoInGoUp.set(0.4);
+            m_coneGoInGoUp.set(0.2);
         } else if (lowerCone) {
-            m_coneGoInGoUp.set(-0.4);
+            m_coneGoInGoUp.set(-0.2);
         } else {
             m_coneGoInGoUp.set(0);
         }

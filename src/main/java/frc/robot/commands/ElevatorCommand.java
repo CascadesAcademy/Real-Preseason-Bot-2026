@@ -17,8 +17,7 @@ public class ElevatorCommand extends Command {
 
     @Override
     public void execute() {
-        ;m_elevator.climbUp(m_Controller.getYButton());
-        m_elevator.climbDown(m_Controller.getAButton());
+        m_elevator.manualClimb(m_Controller.getYButton(), m_Controller.getAButton());
     
         m_elevator.updateWithControls(m_Controller.getXButton(), m_Controller.getBButton());
     }}

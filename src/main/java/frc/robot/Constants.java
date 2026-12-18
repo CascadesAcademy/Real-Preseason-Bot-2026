@@ -9,6 +9,8 @@ import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
 
+import org.opencv.core.Mat;
+
 import com.pathplanner.lib.config.RobotConfig;
 //import edu.wpi.first.wpilibj.DataLogManager;
 
@@ -54,9 +56,9 @@ public final class Constants {
     public static final int kFrontRightDrivingCanId = 5;
     public static final int kRearRightDrivingCanId = 7;
 
-    public static final int kFrontLeftTurningCanId = 2;
+    public static final int kFrontLeftTurningCanId = 6;
     public static final int kRearLeftTurningCanId = 4;
-    public static final int kFrontRightTurningCanId = 6;
+    public static final int kFrontRightTurningCanId = 2;
     public static final int kRearRightTurningCanId = 8;
     
   

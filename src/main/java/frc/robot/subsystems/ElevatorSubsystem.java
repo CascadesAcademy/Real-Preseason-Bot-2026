@@ -107,11 +107,13 @@ public class ElevatorSubsystem extends SubsystemBase{
 
 
     public void manualClimb(boolean climbUp, boolean climbDown) {
-       if(climbUp) {
+       if(climbUp && m_elevatorTopLimit.get()) {
         m_elevatorMotorOne.set(-0.3);
-       } else if (climbDown) {
+       } else if (climbDown && m_elevatorBottomLimit.get()) {
         m_elevatorMotorOne.set(0.3);}
-        else {
+        else if (m_elevatorBottomLimit.get()){
+        m_elevatorMotorOne.set(0.05);
+       } else {
         m_elevatorMotorOne.set(0);
        }
     }

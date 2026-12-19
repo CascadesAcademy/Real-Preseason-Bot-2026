@@ -76,7 +76,7 @@ public class ElevatorSubsystem extends SubsystemBase{
             @Override
             public void end(boolean interuppted)  {
                 m_elevatorMotorOne.set(0);
-                boolean m_climbLevelOneRequested = false;
+                m_climbLevelOneRequested = false;
             }
         };
     }
@@ -100,7 +100,7 @@ public class ElevatorSubsystem extends SubsystemBase{
             @Override
             public void end(boolean interuppted)  {
                 m_elevatorMotorOne.set(0);
-                boolean m_climbLevelTwoRequested = false;
+                m_climbLevelTwoRequested = false;
             }
         };
         }

@@ -16,7 +16,8 @@ public class IntakeCommand extends Command {
 
     @Override
     public void execute() {
-        m_intake.runConsumerArm(m_Controller.getLeftTriggerAxis() > 0.8, m_Controller.getRightTriggerAxis() > 0.8);
+        m_intake.runConsumerArm(m_Controller.getRightTriggerAxis() > 0.8, m_Controller.getLeftTriggerAxis() > 0.8);
         m_intake.runConeConsumer(m_Controller.getRightBumperButton(), m_Controller.getLeftBumperButton());
+        m_intake.zeroIt(m_Controller.getPOV() == 90);
     }
 }

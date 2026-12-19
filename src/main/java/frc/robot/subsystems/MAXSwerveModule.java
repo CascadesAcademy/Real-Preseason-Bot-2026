@@ -22,6 +22,7 @@ import frc.robot.Configs;
 
 public class MAXSwerveModule {
   private final SparkFlex m_drivingSpark;
+  //maybe change to SparkMax? Returns no errors but does not send
   private final SparkMax m_turningSpark;
 
   private final RelativeEncoder m_drivingEncoder;
@@ -41,10 +42,11 @@ public class MAXSwerveModule {
    */
   public MAXSwerveModule(int drivingCANId, int turningCANId, double chassisAngularOffset) {
     m_drivingSpark = new SparkFlex(drivingCANId, MotorType.kBrushless);
+    //maybe change to SparkMax? Returns no errors but does not send
     m_turningSpark = new SparkMax(turningCANId, MotorType.kBrushless);
 
     m_drivingEncoder = m_drivingSpark.getEncoder();
-    m_turningEncoder = m_turningSpark.getAbsoluteEncoder();
+    m_turningEncoder = m_turningSpark.  getAbsoluteEncoder();
 
     m_drivingClosedLoopController = m_drivingSpark.getClosedLoopController();
     m_turningClosedLoopController = m_turningSpark.getClosedLoopController();

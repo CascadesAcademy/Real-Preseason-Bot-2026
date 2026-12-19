@@ -9,6 +9,8 @@ import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
 
+import org.opencv.core.Mat;
+
 import com.pathplanner.lib.config.RobotConfig;
 //import edu.wpi.first.wpilibj.DataLogManager;
 
@@ -26,7 +28,6 @@ import com.pathplanner.lib.config.RobotConfig;
  */
 public final class Constants {
   public static final class DriveConstants {
-    public static double slowDownModifier;
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 4.8;
@@ -55,15 +56,15 @@ public final class Constants {
     public static final int kFrontRightDrivingCanId = 5;
     public static final int kRearRightDrivingCanId = 7;
 
-    public static final int kFrontLeftTurningCanId = 2;
+    public static final int kFrontLeftTurningCanId = 6;
     public static final int kRearLeftTurningCanId = 4;
-    public static final int kFrontRightTurningCanId = 6;
+    public static final int kFrontRightTurningCanId = 2;
     public static final int kRearRightTurningCanId = 8;
     
   
-    public static final int kElevatorMotorOneCanId = 13;
-    public static final int kIntakeArmCanId = 14;
-    public static final int kIntakeRollerCanId = 15;
+    public static final int kElevatorMotorOneCanId = 11;
+    public static final int kIntakeArmCanId = 9;
+    public static final int kIntakeRollerCanId = 10;
 
     public static final int kGyroID = 0;
 

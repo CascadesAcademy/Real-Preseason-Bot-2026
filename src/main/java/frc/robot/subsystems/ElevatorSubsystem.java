@@ -42,16 +42,22 @@ public class ElevatorSubsystem extends SubsystemBase{
     @Override
    public void periodic() {
     if(!DriverStation.isAutonomous()) {
-        climbLevelOne(m_climbLevelOneRequested);
-    }
-    if(!DriverStation.isAutonomous()) {
-        climbLevelTwo(m_climbLevelTwoRequested);
+        moveElevator(m_climbLevelOneRequested, m_climbLevelTwoRequested);
     }
    }
 
+   public void moveElevator(boolean climbLevelOneRequested, boolean climbLevelTwoRequested) {
+        if(climbLevelOneRequested) {
+            climbLevelOne();
+        } else if(climbLevelTwoRequested) {
+            climbLevelTwo();
+        } /*else {
+            m_elevatorMotorOne.set(0);
+        }*/
+   }
 
-    public Command climbLevelOne(boolean climbLevelOneRequested) {
-        if (climbLevelOneRequested) {
+
+    public Command climbLevelOne() {
             return new Command() {
 
             @Override
@@ -70,21 +76,17 @@ public class ElevatorSubsystem extends SubsystemBase{
             @Override
             public void end(boolean interuppted)  {
                 m_elevatorMotorOne.set(0);
-                boolean m_climbLevelOneRequested = false;
+                m_climbLevelOneRequested = false;
             }
         };
-        } else {
-            return Commands.none();
-        }
     }
 
-    public Command climbLevelTwo(boolean climbLevelTwoRequested) {
-        if (climbLevelTwoRequested) {
+    public Command climbLevelTwo() {
             return new Command() {
 
             @Override
             public boolean isFinished() {
-                return m_elevatorLevelTwoLimit.get() || m_elevatorBottomLimit.get();
+                return m_elevatorLevelTwoLimit.get() || !m_elevatorBottomLimit.get();
             }
 
             @Override
@@ -98,60 +100,24 @@ public class ElevatorSubsystem extends SubsystemBase{
             @Override
             public void end(boolean interuppted)  {
                 m_elevatorMotorOne.set(0);
-                boolean m_climbLevelTwoRequested = false;
+                m_climbLevelTwoRequested = false;
             }
         };
-        } else {
-            return Commands.none();
         }
+
+
+    public void manualClimb(boolean climbUp, boolean climbDown) {
+       if(climbUp && m_elevatorTopLimit.get()) {
+        m_elevatorMotorOne.set(-0.3);
+       } else if (climbDown && m_elevatorBottomLimit.get()) {
+        m_elevatorMotorOne.set(0.3);}
+        else if (m_elevatorBottomLimit.get()){
+        m_elevatorMotorOne.set(0.05);
+       } else {
+        m_elevatorMotorOne.set(0);
+       }
     }
-
-
-    public Command climbUp() {
-        return new Command() {
-
-            @Override
-            public boolean isFinished() {
-                return (m_elevatorTopLimit.get());
-            }
-
-            @Override
-            public void initialize() {}
-
-            @Override
-            public void execute() {
-                m_elevatorMotorOne.set(0.25);
-            }
-
-            @Override
-            public void end(boolean interuppted)  {
-                m_elevatorMotorOne.set(0);
-            };
-        };
-    }
-
-    public Command climbDown() {
-        return new Command() {
-
-            @Override
-            public boolean isFinished() {
-                return (m_elevatorBottomLimit.get());
-            }
-
-            @Override
-            public void initialize() {}
-
-            @Override
-            public void execute() {
-                m_elevatorMotorOne.set(-0.25);
-            }
-
-            @Override
-            public void end(boolean interuppted)  {
-                m_elevatorMotorOne.set(0);
-            }
-        };
-    }
+    
 
     public void updateWithControls(boolean climbLevelOneRequested, boolean climbLevelTwoRquested) {
         m_climbLevelOneRequested = climbLevelOneRequested;
